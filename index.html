@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mənim Bloq Səhifəm</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #fff5f6; /* Çox incə, açıq çəhrayı fon */
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .ust-hisse {
+            background-color: #ffb7c5; /* Əsas açıq çəhrayı (pastel) rəng */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(255, 183, 197, 0.3);
+        }
+
+        .ana-blok {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .yazi-formu {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .yazi-formu h2 {
+            margin-top: 0;
+            color: #e06d84; /* Tünd çəhrayı (oxunma üçün rahat) */
+        }
+
+        .giriş-qutusu {
+            margin-bottom: 15px;
+        }
+
+        .giriş-qutusu label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .giriş-qutusu input, .giriş-qutusu textarea, .giriş-qutusu select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        /* İnputlara klikləyəndə çəhrayı rəngdə işıqlansın */
+        .giriş-qutusu input:focus, .giriş-qutusu textarea:focus, .giriş-qutusu select:focus {
+            outline: none;
+            border-color: #ffb7c5;
+            box-shadow: 0 0 5px rgba(255, 183, 197, 0.5);
+        }
+
+        .giriş-qutusu textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .saygac {
+            font-size: 12px;
+            color: #777;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .paylas-düyməsi {
+            background-color: #ffb7c5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .paylas-düyməsi:hover {
+            background-color: #e06d84;
+        }
+
+        .axtaris-qutusu {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ffb7c5;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .axtaris-qutusu:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 183, 197, 0.5);
+        }
+
+        .bloq-yazisi {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .bloq-yazisi h3 {
+            margin-top: 0;
+            color: #222;
+            padding-right: 80px;
+        }
+
+        .yazi-məlumatı {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        /* Çəhrayı kateqoriya etiketi */
+        .etiket {
+            background-color: #fff0f2;
+            color: #e06d84;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 13px;
+        }
+
+        .yazi-metni {
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .sil-düyməsi {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #ff4d4f;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .sil-düyməsi:hover {
+            background-color: #d9363e;
+        }
+
+        .bos-mesaj {
+            text-align: center;
+            color: #777;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .yuxari-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #e06d84;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: none;
+            box-shadow: 0 2px 8px rgba(224, 109, 132, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ust-hisse">
+        <h1>Paylaşım Bloqu</h1>
+        <p>Hər kəs üçün açıq və sadə rəqəmsal jurnal</p>
+    </div>
+
+    <div class="ana-blok">
+        
+        <div class="yazi-formu">
+            <h2>Yeni Yazı Əlavə Et</h2>
+            <form id="bloqFormu">
+                <div class="giriş-qutusu">
+                    <label>Adınız:</label>
+                    <input type="text" id="adGiris" required>
+                </div>
+                <div class="giriş-qutusu">
+                    <label>Kateqoriya:</label>
+                    <select id="kateqoriyaSecim">
+                        <option value="Şəxsi">Şəxsi</option>
+                        <option value="Kitab">Kitab</option>
+                        <option value="Texnologiya">Texnologiya</option>
+                        <option value="Digər">Digər</option>
+                    </select>
+                </div>
+                <div class="giriş-qutusu">
+                    <label>Başlıq:</label>
+                    <input type="text" id="basliqGiris" required>
+                </div>
+                <div class="giriş-qutusu">
+                    <label>Məzmun:</label>
+                    <textarea id="metnGiris" required></textarea>
+                    <div class="saygac"><span id="herfSayi">0</span> simvol yazıldı</div>
+                </div>
+                <button type="submit" class="paylas-düyməsi">Bloqda Paylaş</button>
+            </form>
+        </div>
+
+        <input type="text" id="axtarisGiris" class="axtaris-qutusu" placeholder="Bloqlarda axtarış et...">
+
+        <div id="yazilarSahəsi"></div>
+
+    </div>
+
+    <button id="yuxariQalx" class="yuxari-btn">↑</button>
+
+    <script>
+        const bloqFormu = document.getElementById('bloqFormu');
+        const yazilarSahəsi = document.getElementById('yazilarSahəsi');
+        const metnGiris = document.getElementById('metnGiris');
+        const herfSayi = document.getElementById('herfSayi');
+        const axtarisGiris = document.getElementById('axtarisGiris');
+        const yuxariQalx = document.getElementById('yuxariQalx');
+
+        document.addEventListener('DOMContentLoaded', yazilariGoster);
+
+        metnGiris.addEventListener('input', function() {
+            herfSayi.textContent = this.value.length;
+        });
+
+        bloqFormu.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const ad = document.getElementById('adGiris').value;
+            const basliq = document.getElementById('basliqGiris').value;
+            const kateqoriya = document.getElementById('kateqoriyaSecim').value;
+            const metn = metnGiris.value;
+            const tarix = new Date().toLocaleString('az-AZ');
+
+            const yeniYazi = {
+                id: Date.now(),
+                müəllif: ad,
+                basliq: basliq,
+                kateqoriya: kateqoriya,
+                metn: metn,
+                tarix: tarix
+            };
+
+            let siyahı = JSON.parse(localStorage.getItem('butunYazilar')) || [];
+            siyahı.unshift(yeniYazi);
+            localStorage.setItem('butunYazilar', JSON.stringify(siyahı));
+
+            bloqFormu.reset();
+            herfSayi.textContent = 0;
+            yazilariGoster();
+        });
+
+        function yazilariGoster() {
+            let siyahı = JSON.parse(localStorage.getItem('butunYazilar')) || [];
+            const axtarisSozu = axtarisGiris.value.toLowerCase();
+            
+            yazilarSahəsi.innerHTML = '';
+
+            const filtrlənmisSiyahı = siyahı.filter(yazi => 
+                yazi.basliq.toLowerCase().includes(axtarisSozu) || 
+                yazi.metn.toLowerCase().includes(axtarisSozu)
+            );
+
+            if (filtrlənmisSiyahı.length === 0) {
+                yazilarSahəsi.innerHTML = '<div class="bos-mesaj">Heç bir yazı tapılmadı.</div>';
+                return;
+            }
+
+            filtrlənmisSiyahı.forEach(function(yazi) {
+                const sozSayi = yazi.metn.split(/\s+/).filter(Boolean).length;
+                const oxunmaVaxti = Math.ceil(sozSayi / 150);
+
+                const yaziKarti = document.createElement('div');
+                yaziKarti.classList.add('bloq-yazisi');
+                
+                yaziKarti.innerHTML = `
+                    <h3>${yazi.basliq} <span class="etiket">${yazi.kateqoriya || 'Digər'}</span></h3>
+                    <div class="yazi-məlumatı">Yazan: ${yazi.müəllif} | Tarix: ${yazi.tarix} | ⏱️ ${oxunmaVaxti} dəq. oxunma</div>
+                    <p class="yazi-metni">${yazi.metn}</p>
+                    <button class="sil-düyməsi" onclick="yaziSil(${yazi.id})">Sil</button>
+                `;
+                
+                yazilarSahəsi.appendChild(yaziKarti);
+            });
+        }
+
+        axtarisGiris.addEventListener('input', yazilariGoster);
+
+        function yaziSil(id) {
+            let siyahı = JSON.parse(localStorage.getItem('butunYazilar')) || [];
+            siyahı = siyahı.filter(yazi => yazi.id !== id);
+            localStorage.setItem('butunYazilar', JSON.stringify(siyahı));
+            yazilariGoster();
+        }
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                yuxariQalx.style.display = 'block';
+            } else {
+                yuxariQalx.style.display = 'none';
+            }
+        });
+
+        yuxariQalx.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
